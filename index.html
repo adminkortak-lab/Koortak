@@ -1,5 +1,62 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Koortak | كورتاك - أخبار الرياضة</title>
-<style>body{margin:0;b
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koortak | كورتاك - اخبار الرياضة</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma,Arial,sans-serif}
+body{background:black;color:white}
+header{background:black;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.logo{font-size:28px;font-weight:900;color:limegreen}
+.logo span{color:white}
+nav a{color:white;text-decoration:none;margin:0 10px;font-weight:bold;font-size:14px}
+.hero{background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=1200');background-size:cover;background-position:center;padding:70px 20px;text-align:center}
+.hero h1{font-size:38px;margin-bottom:12px}
+.hero p{font-size:18px;color:lightgray;margin-bottom:20px}
+.hero button{background:limegreen;color:white;border:0;padding:13px 28px;border-radius:30px;font-size:16px;font-weight:bold;cursor:pointer}
+.container{max-width:1100px;margin:auto;padding:25px 15px}
+h2{margin:25px 0 15px;font-size:24px;border-right:5px solid limegreen;padding-right:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.card{background:darkslategray;border-radius:14px;overflow:hidden}
+.card img{width:100%;height:180px;object-fit:cover}
+.card-body{padding:15px}
+.card-body span{background:limegreen;font-size:12px;padding:4px 10px;border-radius:20px}
+.card-body h3{margin:10px 0;font-size:18px;line-height:1.5}
+.card-body p{color:lightgray;font-size:14px;line-height:1.6}
+.matches{background:darkslategray;border-radius:14px;padding:18px}
+.match{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid gray}
+.match:last-child{border:0}
+.match b{font-size:18px}
+.score{background:limegreen;padding:6px 14px;border-radius:20px;font-weight:900}
+footer{background:black;text-align:center;padding:25px;color:gray;margin-top:30px}
+@media(max-width:600px){.hero h1{font-size:26px}nav{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">KOORTAK <span>كورتاك</span></div>
+<nav><a href="#">الرئيسية</a><a href="#">اخبار</a><a href="#">مباريات</a><a href="#">فيديو</a></nav>
+</header>
+<div class="hero">
+<h1>اخبار الرياضة لحظة بلحظة</h1>
+<p>كل اخبار كرة القدم، الدوريات، والانتقالات في مكان واحد</p>
+<button onclick="alert('اهلا فيك بكورتاك!')">تابع اخر الاخبار</button>
+</div>
+<div class="container">
+<h2>اخر الاخبار</h2>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800"><div class="card-body"><span>كرة قدم</span><h3>قمة نارية في الدوري تنتهي بفوز درامي في الدقائق الاخيرة</h3><p>مباراة مجنونة شهدت 5 اهداف وتقلبات كثيرة حتى صافرة النهاية.</p></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=800"><div class="card-body"><span>انتقالات</span><h3>نجم جديد يقترب من التوقيع مع نادي كبير في الميركاتو</h3><p>المفاوضات وصلت لمراحل متقدمة، والاعلان الرسمي قريب جدا.</p></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1466442929976-97f336a657be?w=800"><div class="card-body"><span>دوري ابطال</span><h3>ليلة اوروبية لا تنسى: ريمونتادا تاريخية تقلب كل التوقعات</h3><p>الجماهير عاشت واحدة من اجمل ليالي كرة القدم في السنوات الاخيرة.</p></div></div>
+</div>
+<h2>مباريات اليوم</h2>
+<div class="matches">
+<div class="match"><b>ريال مدريد</b><span class="score">2 - 1</span><b>برشلونة</b></div>
+<div class="match"><b>ليفربول</b><span class="score">19:30</span><b>مانشستر سيتي</b></div>
+<div class="match"><b>الهلال</b><span class="score">21:00</span><b>النصر</b></div>
+</div>
+</div>
+<footer>2026 كورتاك - Koortak | جميع الحقوق محفوظة</footer>
+</body>
+</html>
