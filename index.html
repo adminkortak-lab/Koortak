@@ -80,7 +80,7 @@ nav a.active{color:var(--orange)}
     <img src="logo.webp" alt="شعار كورتك" style="width:54px;height:54px;object-fit:cover;border-radius:14px;border:2px solid var(--orange)">
     <div class="name">كوورتك <span>بجيبك</span><small>KOORTAK • كورتك على ذوقك بجيبك</small></div>
   </div>
-  <div class="bell" title="التنبيهات">🔔</div>
+  <a class="bell" href="#notifications" title="التنبيهات">🔔</a>
 </header>
 
 <div class="wrap">
@@ -168,7 +168,29 @@ nav a.active{color:var(--orange)}
     </div>
   </section>
 
-  <footer>
+  
+<section id="account" class="page" hidden>
+ <div class="sec-head"><h2>حسابي</h2></div>
+ <div class="card">
+  <label>الاسم</label><input id="accName" type="text" placeholder="اسمك" style="width:100%;padding:13px;border-radius:14px;border:1px solid var(--line);background:#081830;color:#fff;margin-top:8px;font-size:16px">
+  <label style="display:block;margin-top:14px">فريقك المفضل</label>
+  <select id="accTeam"><option>مانشستر يونايتد</option><option>بالستينو</option><option>الهلال</option><option>الأهلي</option><option>الوداد</option><option>ريال مدريد</option></select>
+  <label style="display:block;margin-top:14px">اللغة</label>
+  <select><option>العربية</option><option>English</option><option>Français</option><option>Deutsch</option><option>Español</option><option>Nederlands</option></select>
+  <button class="btn" onclick="saveAccount()">احفظ حسابي</button>
+  <p class="msg" id="accMsg"></p>
+ </div>
+</section>
+<section id="notifications" class="page" hidden>
+ <div class="sec-head"><h2>التنبيهات</h2></div>
+ <div class="card">
+  <div class="match"><div class="team">بداية المباراة</div><div class="time">شغال</div><div class="league">قبل الانطلاق</div></div>
+  <div class="match"><div class="team">هدف</div><div class="time">شغال</div><div class="league">فور التسجيل</div></div>
+  <div class="match"><div class="team">بطاقة حمراء</div><div class="time">شغال</div><div class="league">فور الحدث</div></div>
+  <div class="match"><div class="team">نهاية المباراة</div><div class="time">شغال</div><div class="league">النتيجة النهائية</div></div>
+ </div>
+</section>
+<footer>
     <b>كورتك على ذوقك بجيبك</b><br>
     نخبة الدوريات العربية والخمسة الكبار أوروبيًا وأخبار عالمية شاملة<br>
     أخبار مؤكدة من مصادرها
@@ -180,7 +202,7 @@ nav a.active{color:var(--orange)}
   <a href="#matches"><span>⚽</span>المباريات</a>
   <a href="#news"><span>📰</span>الأخبار</a>
   <a href="#leagues"><span>🏆</span>الدوريات</a>
-  <a href="#predict"><span>🎯</span>توقعات</a>
+  <a href="#predict"><span>🎯</span>توقعات</a><a href="#account"><span>👤</span>حسابي</a>
 </nav>
 
 <script>
@@ -211,6 +233,19 @@ function savePrediction(){
   if(home===''||away===''){msg.textContent='اكتب النتيجة أولًا';return;}
   localStorage.setItem('koortak-prediction',JSON.stringify({match:match,home:home,away:away}));
   msg.textContent='تم حفظ توقعك: '+match+' '+home+' - '+away;
+}
+
+function showPage(){
+  var id=(location.hash||'#matches').slice(1);
+  document.querySelectorAll('.page').forEach(function(sec){sec.hidden=(sec.id!==id);});
+  document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});
+}
+window.addEventListener('hashchange',showPage);showPage();
+function saveAccount(){
+  var name=document.getElementById('accName').value.trim();
+  var team=document.getElementById('accTeam').value;
+  localStorage.setItem('koortak-account',JSON.stringify({name:name,team:team}));
+  document.getElementById('accMsg').textContent='تم الحفظ'+(name?'، '+name:'')+' • فريقك: '+team;
 }
 </script>
 </body>
