@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كورتك بجيبك | KOORTAK</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:system-ui;background:#071428;color:#fff;padding-bottom:80px}
+header{background:#0B1E3B;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px}
+.pocket{width:46px;height:46px;background:#1E3A66;border:2px solid #FF7A00;border-radius:0 0 15px 15px;display:flex;align-items:center;justify-content:center;font-size:23px;position:relative}
+.pocket:after{content:"K";position:absolute;top:1px;left:6px;font-size:10px;color:#FF7A00;font-weight:900}
+.logo small{display:block;font-size:11px;color:#FF7A00}
+.hero{padding:22px 16px;background:linear-gradient(180deg,#0B1E3B,#071428)}
+.hero h1{font-size:32px;margin:0;line-height:1.2}.hero h1 span{color:#FF7A00}
+.hero p{color:#cbd5e1}
+.search{background:#14315E;border-radius:14px;padding:14px;margin:16px;color:#94a3b8}
+.tabs{display:flex;gap:8px;padding:0 16px;flex-wrap:wrap}.tab{flex:1;text-align:center;padding:11px;border-radius:20px;background:#14315E;font-weight:700;min-width:90px}.tab.active{background:#FF7A00}
+.card{background:#12294D;margin:16px;border-radius:18px;padding:16px}
+.live{color:#FF7A00;font-weight:800}
+.match{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #1E3A66}
+.score{background:#FF7A00;padding:6px 14px;border-radius:20px;font-weight:800}
+.news-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.news{background:#fff;color:#111;border-radius:16px;overflow:hidden}.news div{padding:12px}.news img{width:100%;height:110px;object-fit:cover;background:#ddd;display:block}
+.table{background:#12294D;border-radius:16px;padding:14px;margin:16px}.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #1E3A66}
+.btn{background:#FF7A00;color:#fff;border:0;padding:13px 20px;border-radius:20px;font-weight:800;width:100%;margin-top:10px;font-size:16px;cursor:pointer}
+.btn2{background:#1E3A66;color:#fff;border:1px solid #334155;padding:11px;border-radius:16px;flex:1;font-weight:700;cursor:pointer}
+.btn2.active{background:#FF7A00;border-color:#FF7A00}
+.flex{display:flex;gap:8px}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #334155;background:#0B1E3B;color:#fff;margin-top:8px}
+label{font-size:13px;color:#cbd5e1}
+.privacy{font-size:13px;background:#0B1E3B;padding:10px;border-radius:12px;margin-top:10px}
+.leader{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #1E3A66}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0B1E3B;display:flex;justify-content:space-around;padding:14px;border-top:1px solid #14315E;font-weight:700}
+.small{font-size:12px;color:#94a3b8}
+</style>
+</head>
+<body>
+
+<header><div class="logo"><div class="pocket">⚽</div><div>كورتك بجيبك<small>KOORTAK • FOOTBALL IN YOUR POCKET</small></div></div><div>🔔</div></header>
+
+<div class="hero"><h1>ظبّط الكوورة <span>على هواك</span></h1><p>أخبار، مباريات، توقع مع أصحابك، وشارك توقعك مع كل الموقع</p></div>
+
+<div class="search">🔍 ابحث عن لاعب، فريق، دوري...</div>
+
+<div class="tabs"><div class="tab active">مباريات اليوم</div><div class="tab">توقع والعب</div><div class="tab">الأخبار</div><div class="tab">الترتيب</div></div>
+
+<!-- مباريات -->
+<div class="card"><div class="live">● LIVE - مباريات اليوم</div>
+<div class="match"><span>الهلال 🇸🇦</span><span class="score">2 - 1</span><span>النصر 🇸🇦</span></div>
+<div class="match"><span>ريال مدريد 🇪🇸</span><span class="score">2 - 1</span><span>برشلونة 🇪🇸</span></div>
+<div class="match"><span>مان سيتي 🏴</span><span class="score">1 - 0</span><span>أرسنال 🏴</span></div>
+<div class="match"><span>الأهلي 🇵🇸</span><span class="score">1 - 1</span><span>العين 🇦🇪</span></div>
+</div>
+
+<!-- توقع والعب مع اصحابك -->
+<div class="card">
+<h2>🎮 توقع والعب مع أصحابك</h2>
+<p class="small">توقع النتيجة، اجمع نقاط، وشارك توقعك على مستوى الموقع كلو</p>
+
+<label>المباراة</label>
+<select><option>الهلال × النصر - اليوم 21:00</option><option>ريال مدريد × برشلونة - بكرا 22:00</option><option>مان سيتي × أرسنال - الأحد 18:30</option></select>
+
+<div class="flex" style="margin-top:10px">
+<div style="flex:1"><label>توقعك - الفريق الأول</label><input type="number" placeholder="2"></div>
+<div style="flex:1"><label>توقعك - الفريق الثاني</label><input type="number" placeholder="1"></div>
+</div>
+
+<label style="display:block;margin-top:14px">كيف بدك يبين اسمك لما تشارك توقعك؟</label>
+<div class="flex" style="margin-top:8px">
+<button class="btn2 active" onclick="setPrivacy(this,'name')">🙋‍♂️ اظهر اسمي</button>
+<button class="btn2" onclick="setPrivacy(this,'hidden')">🕵️ اخفي اسمي</button>
+<button class="btn2" onclick="setPrivacy(this,'flag')">🌍 بس علم دولتي</button>
+</div>
+<div class="privacy" id="privacyPreview">رح يبين هيك: <b>أبو ليا 🇵🇸 - توقع: الهلال 2-1 النصر</b></div>
+
+<label>دولتك</label>
+<select id="country"><option>🇵🇸 فلسطين</option><option>🇱🇧 لبنان</option><option>🇸🇦 السعودية</option><option>🇦🇪 الإمارات</option><option>🇶🇦 قطر</option><option>🇪🇬 مصر</option><option>🇯🇴 الأردن</option></select>
+
+<label>دوري أصحابك - كود الدوري الخاص</label>
+<input placeholder="مثال: KOORTAK-FRIENDS-123">
+<div class="flex" style="margin-top:10px"><button class="btn2">➕ اعمل دوري أصحابي</button><button class="btn2">🔗 فوت على دوري</button></div>
+
+<button class="btn" onclick="sharePred()">🚀 شارك توقعي على مستوى الموقع</button>
+<p class="small" id="shareMsg" style="text-align:center"></p>
+</div>
+
+<!-- ترتيب المتوقعين -->
+<div class="table"><h3>🏆 ترتيب أشطر المتوقعين - على مستوى الموقع</h3>
+<div class="leader"><span>1. أبو ليا 🇵🇸</span><span>128 نقطة 🔥</span></div>
+<div class="leader"><span>2. 🕵️ لاعب مجهول</span><span>121 نقطة</span></div>
+<div class="leader"><span>3. 🇸🇦 فقط - بدون اسم</span><span>115 نقطة</span></div>
+<div class="leader"><span>4. 🇱🇧 فقط - بدون اسم</span><span>110 نقطة</span></div>
+<div class="leader"><span>5. كريم 🇪🇬</span><span>98 نقطة</span></div>
+</div>
+
+<!-- اخبار -->
+<div style="padding:0 16px"><h2>📰 أهم الأخبار</h2></div>
+<div class="news-grid">
+<div class="news"><img><div><b>مبابي يقود ريال مدريد للفوز بالكلاسيكو</b><p>هدفين حاسمين في الشوط الثاني</p></div></div>
+<div class="news"><img><div><b>الهلال يواصل الصدارة</b><p>فوز صعب على النصر في ديربي الرياض</p></div></div>
+<div class="news"><img><div><b>فلسطين في القلب 🇵🇸</b><p>دعم كامل للمنتخبات والفرق الفلسطينية</p></div></div>
+<div class="news"><img><div><b>مان سيتي يتصدر البريميرليغ</b><p>فوز مهم على أرسنال</p></div></div>
+</div>
+
+<div class="table"><h3>📊 ترتيب الدوري السعودي</h3>
+<div class="row"><span>1. الهلال</span><span>28 نقطة</span></div>
+<div class="row"><span>2. النصر</span><span>26 نقطة</span></div>
+<div class="row"><span>3. الأهلي</span><span>24 نقطة</span></div>
+</div>
+
+<div style="padding:0 16px"><button class="btn">حمّل تطبيق كورتك بجيبك</button></div>
+
+<nav><span>🏠 الرئيسية</span><span>🎮 توقع</span><span>📰 الأخبار</span><span>👤 حسابي</span></nav>
+
+<script>
+function setPrivacy(btn,mode){
+document.querySelectorAll('.btn2').forEach(b=>{if(b.textContent.includes('اظهر')||b.textContent.includes('اخفي')||b.textContent.includes('علم')) b.classList.remove('active')});
+btn.classList.add('active');
+let c=document.getElementById('country').value;
+let p=document.getElementById('privacyPreview');
+if(mode=='name') p.innerHTML='رح يبين هيك: <b>أبو ليا '+c.split(' ')[0]+' - توقع: الهلال 2-1 النصر</b>';
+if(mode=='hidden') p.innerHTML='رح يبين هيك: <b>🕵️ لاعب مجهول - توقع: الهلال 2-1 النصر</b>';
+if(mode=='flag') p.innerHTML='رح يبين هيك: <b>'+c.split(' ')[0]+' فقط - بدون اسم - توقع: الهلال 2-1 النصر</b>';
+}
+function sharePred(){document.getElementById('shareMsg').textContent='✅ تم مشاركة توقعك! صرت بالترتيب على مستوى الموقع';}
+</script>
+</body>
+</html>
