@@ -168,7 +168,21 @@ nav a.active{color:var(--orange)}
         <div><label>أهداف الفريق الأول</label><input id="predHome" type="number" min="0" max="15" placeholder="٢"></div>
         <div><label>أهداف الفريق الثاني</label><input id="predAway" type="number" min="0" max="15" placeholder="١"></div>
       </div>
-      <button class="btn" onclick="savePrediction()">احفظ توقعي</button>
+      
+      <div class="flex" style="margin-top:12px">
+        <div><label>اسمك (اختياري)</label><input id="predName" type="text" placeholder="اسمك" style="width:100%;padding:13px;border-radius:14px;border:1px solid var(--line);background:#081830;color:#fff;margin-top:8px;font-size:16px"></div>
+        <div><label>علم بلدك</label><select id="predCountry"><option>🇱🇧 لبنان</option><option>🇵🇸 فلسطين</option><option>🇸🇦 السعودية</option><option>🇶🇦 قطر</option><option>🇪🇬 مصر</option><option>🇲🇦 المغرب</option><option>🇯🇴 الأردن</option><option>🇦🇪 الإمارات</option></select></div>
+      </div>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:14px"><input id="predAnon" type="checkbox" style="width:20px;height:20px"> العب مجهولًا، ويبقى علم بلدي ظاهرًا</label>
+      <label style="display:block;margin-top:14px">دوري الأصحاب - رمز الدوري</label>
+      <input id="predLeague" type="text" placeholder="مثال: أصحابي-١٢٣" style="width:100%;padding:13px;border-radius:14px;border:1px solid var(--line);background:#081830;color:#fff;margin-top:8px;font-size:16px">
+      <div class="card" style="margin-top:16px">
+        <h3 style="margin-top:0">ترتيب الأصحاب</h3>
+        <div class="match"><div class="team">١. 🇱🇧 مجهول</div><div class="time">١٢٨ نقطة</div><div class="league">دوري الأصحاب</div></div>
+        <div class="match"><div class="team">٢. 🇵🇸 أبو ليا</div><div class="time">١٢١ نقطة</div><div class="league">دوري الأصحاب</div></div>
+        <div class="match"><div class="team">٣. 🇸🇦 مجهول</div><div class="time">١١٥ نقطة</div><div class="league">دوري الأصحاب</div></div>
+      </div>
+      <button class="btn" onclick="savePrediction()">احفظ توقعي والعب مع أصحابك</button>
       <p class="msg" id="predMsg"></p>
     </div>
   </section>
@@ -247,7 +261,7 @@ function savePrediction(){
   var msg=document.getElementById('predMsg');
   if(home===''||away===''){msg.textContent='اكتب النتيجة أولًا';return;}
   localStorage.setItem('koortak-prediction',JSON.stringify({match:match,home:home,away:away}));
-  msg.textContent='تم حفظ توقعك: '+match+' '+home+' - '+away;
+  var who=document.getElementById('predAnon').checked?'مجهول':(document.getElementById('predName').value.trim()||'مجهول');var flag=document.getElementById('predCountry').value.split(' ')[0];msg.textContent='تم حفظ توقعك: '+flag+' '+who+' • '+match+' '+home+' - '+away;
 }
 
 function showPage(){
