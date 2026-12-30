@@ -131,6 +131,15 @@ nav a.active{color:var(--orange)}
     </div>
   </section>
 
+  
+  <section id="poll">
+    <div class="sec-head"><h2>تصويت كورتك</h2><a href="#poll">شارك برأيك</a></div>
+    <div class="card">
+      <h3 style="margin-top:0">هل تؤيد رحيل ماغواير ومارتينيز وشو عن مانشستر يونايتد؟</h3>
+      <div id="pollOptions"></div>
+      <p class="msg" id="pollMsg"></p>
+    </div>
+  </section>
   <section id="leagues">
     <div class="sec-head"><h2>الدوريات</h2><a href="#leagues">رتّبها على ذوقك</a></div>
     <div class="leagues">
@@ -253,6 +262,22 @@ function saveAccount(){
   localStorage.setItem('koortak-account',JSON.stringify({name:name,team:team}));
   document.getElementById('accMsg').textContent='تم الحفظ'+(name?'، '+name:'')+' • فريقك: '+team;
 }
+
+var pollData=[{label:'أؤيد رحيلهم جميعًا',votes:42},{label:'أبقي مارتينيز فقط',votes:37},{label:'أبقيهم جميعًا',votes:21}];
+function renderPoll(){
+  var voted=localStorage.getItem('koortak-poll');
+  var total=pollData.reduce(function(a,b){return a+b.votes},0);
+  document.getElementById('pollOptions').innerHTML=pollData.map(function(o,i){
+    var pct=Math.round(o.votes/total*100);
+    return '<button class="btn2" style="display:block;width:100%;text-align:right;margin:8px 0;padding:14px;border-radius:14px;background:#081830;color:#fff;border:1px solid var(--line);cursor:pointer" onclick="votePoll('+i+')">'+o.label+(voted!==null?' • '+pct+'٪':'')+(voted==i?' ✓':'')+'</button>';
+  }).join('');
+  if(voted!==null)document.getElementById('pollMsg').textContent='تم تسجيل صوتك';
+}
+function votePoll(i){
+  if(localStorage.getItem('koortak-poll')!==null)return;
+  pollData[i].votes++;localStorage.setItem('koortak-poll',i);renderPoll();
+}
+renderPoll();
 </script>
 </body>
 </html>
