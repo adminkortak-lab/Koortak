@@ -68,6 +68,10 @@ select,input[type=number]{width:100%;padding:13px;border-radius:14px;border:1px 
 .feature p{margin:0;color:var(--muted);line-height:1.8}
 footer{text-align:center;color:var(--muted);padding:26px 16px 8px;line-height:1.9}
 footer b{color:#fff}
+.social{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px 0 4px}
+.social a{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:64px;min-height:64px;padding:10px 8px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:#fff;text-decoration:none;font-size:12px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.social a:active{border-color:var(--orange)}
+.social svg{width:26px;height:26px;fill:currentColor}
 nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:rgba(5,13,29,.96);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom))}
 nav a{text-align:center;font-size:12px;font-weight:800;color:var(--muted);padding:8px 10px;flex:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
 nav a span{display:block;font-size:21px;margin-bottom:2px}
@@ -259,7 +263,15 @@ nav a.active{color:var(--orange)}
     <b>كورتك على ذوقك بجيبك</b><br>
     نخبة الدوريات العربية والخمسة الكبار أوروبيًا وأخبار عالمية شاملة<br>
     أخبار مؤكدة من مصادرها
-  <p>تواصل معنا: <a href="mailto:info@koortak.com" style="color:#fff">info@koortak.com</a></p></footer>
+  <p>تواصل معنا: <a href="mailto:info@koortak.com" style="color:#fff">info@koortak.com</a></p>
+  <p><b>تابع كوورتك</b></p>
+  <div class="social">
+    <a href="https://www.instagram.com/kortak.live/" target="_blank" rel="noopener" aria-label="إنستغرام كوورتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1-3.2 0-3.6 0-4.8-.1-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2Zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4Zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9Z"/></svg>إنستغرام</a>
+    <a href="https://x.com/koortakcom" target="_blank" rel="noopener" aria-label="إكس كوورتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.3 22h-6.3l-4.9-6.4L6.5 22H3.3l7.3-8.3L2.7 2h6.4l4.4 5.9L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>إكس</a>
+    <a href="https://www.youtube.com/@koortakapp" target="_blank" rel="noopener" aria-label="يوتيوب كوورتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>يوتيوب</a>
+    <a href="https://www.tiktok.com/@koortakapp" target="_blank" rel="noopener" aria-label="تيك توك كوورتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.7a5.8 5.8 0 0 1-3.5-4.2V2h-3.4v13.7a2.9 2.9 0 1 1-2-2.7V9.4a6.3 6.3 0 1 0 5.4 6.3V8.6a9 9 0 0 0 5.2 1.6V6.8c-.6 0-1.2 0-1.7-.1Z"/></svg>تيك توك</a>
+  </div>
+</footer>
 </div>
 
 <nav>
