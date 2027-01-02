@@ -15,7 +15,15 @@ export default async function handler(req, res) {
       ? data
       : data.matches || data.data || data.results || [];
     res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate=120");
-    return res.status(upstream.ok ? 200 : upstream.status).json({
+    if (!upstream.ok) {
+      return res.status(upstream.status).json({
+        error: "Upstream request failed",
+        upstreamStatus: upstream.status,
+        matches: [],
+        updatedAt: new Date().toISOString(),
+      });
+    }
+    return res.status(200).json({
       matches,
       updatedAt: new Date().toISOString(),
     });
