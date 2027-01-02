@@ -1,5 +1,5 @@
 export default async function handler(req, res) {
-  const key = process.env.BIGBALLS_API_KEY;
+  const key = (process.env.BIGBALLS_API_KEY || "").trim();
   if (!key) {
     return res.status(500).json({ error: "BIGBALLS_API_KEY is not configured" });
   }
@@ -18,6 +18,9 @@ export default async function handler(req, res) {
       updatedAt: new Date().toISOString(),
     });
   } catch (error) {
-    return res.status(502).json({ error: "Failed to fetch live matches" });
+    return res.status(502).json({
+      error: "Failed to fetch live matches",
+      detail: String((error && error.cause && error.cause.message) || (error && error.message) || error),
+    });
   }
 }
