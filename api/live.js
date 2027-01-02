@@ -1,7 +1,9 @@
 export default async function handler(req, res) {
-  const key = (process.env.BIGBALLS_API_KEY || "").trim();
+  const rawKey = process.env.BIGBALLS_API_KEY || "";
+  const tokens = rawKey.match(/[A-Za-z0-9][A-Za-z0-9_\-.]{15,}/g) || [];
+  const key = tokens.sort((a, b) => b.length - a.length)[0] || "";
   if (!key) {
-    return res.status(500).json({ error: "BIGBALLS_API_KEY is not configured" });
+    return res.status(500).json({ error: "BIGBALLS_API_KEY is not configured correctly" });
   }
   try {
     const upstream = await fetch(
